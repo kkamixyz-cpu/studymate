@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <button onclick="postTest()">POST TEST</button>
+
+        <script>
+            async function postTest(){
+                const login=await fetch("http://localhost:8080/api/login",{
+                    method:"POST",
+                    headers:{"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        username:"test3", 
+                        password:"12345"
+                    })
+                });
+
+                const data=await login.json();
+                const token=data.token;
+               
+                //投稿
+                await fetch("http://localhost:8080/api/posts",{
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json",
+                        "Authorization":"Bearer "+ token
+                    },
+                    body: JSON.stringify({
+                        content:"今日はJavaやった"
+                    })
+                });
+
+                //取得
+                const res=await fetch("http://localhost:8080/api/posts",{
+                    headers:{
+                        "Authorization":"Bearer "+ token
+                    }
+                });
+
+                console.log(await res.json());
+            }
+        </script>
+    </body>
+</html>
